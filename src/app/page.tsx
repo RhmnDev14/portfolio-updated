@@ -10,11 +10,6 @@ import Certifications from "@/components/Certificate";
 import Projects from "@/components/Projects";
 import EducationList from "@/components/Education";
 import WorkExperience from "@/components/WorkExperience";
-// import { LightRays } from "@/components/light-rays"; // Tidak dipakai
-
-// 🆕 Import komponen IconCloud
-import { IconCloud } from "@/components/magicui/icon-cloud"; 
-import { HyperText } from "@/components/magicui/hyper-text";
 import { SkillGrid } from "@/components/Skills";
 import Reveal from "@/components/Reveal";
 

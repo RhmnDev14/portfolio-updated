@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { HyperText } from "@/components/magicui/hyper-text";
+import React from "react";
+import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
 type Experience = {
   company: string;
@@ -17,34 +17,12 @@ type ExperienceListProps = {
 };
 
 const ExperienceList: React.FC<ExperienceListProps> = ({ experiences }) => {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [canScroll, setCanScroll] = useState(false);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    const checkScroll = () => {
-      setCanScroll(el.scrollWidth > el.clientWidth);
-    };
-
-    checkScroll();
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
-  }, []);
+  const [scrollRef, canScroll] = useCanScroll();
 
   return (
     <section className="flex justify-center w-full py-10 px-4">
       <div className="w-full max-w-5xl mx-auto">
-        {/* Header (gaya Skills) */}
-        <div className="text-center mb-10">
-          <div className="inline-block">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 tracking-wide">
-              <HyperText>Work Experience</HyperText>
-            </h2>
-            <div className="mt-2 w-32 h-[1px] bg-gray-300 mx-auto" />
-          </div>
-        </div>
+        <SectionHeader title="Work Experience" />
 
         {/* Scrollable or centered cards */}
         <div
@@ -57,9 +35,9 @@ const ExperienceList: React.FC<ExperienceListProps> = ({ experiences }) => {
           `}
           style={{ scrollBehavior: "smooth" }}
         >
-          {experiences.map((exp, idx) => (
+          {experiences.map((exp) => (
             <div
-              key={idx}
+              key={`${exp.company}-${exp.startDate}`}
               className="
                 flex-shrink-0 w-[260px] sm:w-[280px] md:w-[320px] h-[360px]
                 snap-center flex flex-col justify-center items-center text-center
@@ -93,11 +71,7 @@ const ExperienceList: React.FC<ExperienceListProps> = ({ experiences }) => {
         </div>
 
         {/* Scroll hint */}
-        {canScroll && (
-          <div className="text-center py-3 text-sm text-gray-500 animate-pulse">
-            ← Swipe to view more experiences →
-          </div>
-        )}
+        {canScroll && <ScrollHint>Swipe to view more experiences</ScrollHint>}
       </div>
     </section>
   );

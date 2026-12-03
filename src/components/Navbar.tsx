@@ -54,9 +54,9 @@ export default function Navbar({ showPdf }: { showPdf: boolean }) { // Tambahkan
 
             {/* Navigasi Utama (Desktop/Tablet) */}
             <div className="hidden md:flex flex-1 justify-center gap-4"> 
-                {navItems.map((item, index) => (
+                {navItems.map((item) => (
                     <Link 
-                        key={index}
+                        key={item.href}
                         href={item.href}
                         className="flex items-center gap-1.5 text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 text-sm px-2 py-1 rounded-lg hover:bg-gray-100 
                                    hover:scale-105 hover:-translate-y-0.5 transform" 
@@ -86,9 +86,9 @@ export default function Navbar({ showPdf }: { showPdf: boolean }) { // Tambahkan
           )}
       >
           <div className="mx-auto w-[95%] bg-white shadow-xl rounded-xl border border-gray-100 py-3 space-y-2">
-              {navItems.map((item, index) => (
+              {navItems.map((item) => (
                   <Link 
-                      key={index}
+                      key={item.href}
                       href={item.href}
                       onClick={closeMenu} 
                       className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium border-l-4 border-transparent hover:border-blue-600"

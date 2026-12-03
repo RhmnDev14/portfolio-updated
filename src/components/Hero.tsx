@@ -94,9 +94,9 @@ export default function Hero({ showPdf, setShowPdf }: { showPdf: boolean; setSho
 
             {/* Dock komponen utama */}
             <Dock className="p-2 bg-white/70 backdrop-blur-sm border border-gray-100/50 shadow-xl">
-                {socialItems.map((item, index) => (
+                {socialItems.map((item) => (
                     <a
-                        key={index}
+                        key={item.href}
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"

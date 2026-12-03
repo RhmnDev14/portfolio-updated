@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import Image from "next/image";
-import { HyperText } from "@/components/magicui/hyper-text";
+import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
 type TechOrIntegration = {
   src: string;
@@ -72,27 +71,15 @@ const projects: Project[] = [
 ];
 
 export default function ProjectsSection() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [canScroll, setCanScroll] = useState(false);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-
-    const checkScroll = () => setCanScroll(el.scrollWidth > el.clientWidth);
-    checkScroll();
-
-    window.addEventListener("resize", checkScroll);
-    return () => window.removeEventListener("resize", checkScroll);
-  }, []);
+  const [scrollRef, canScroll] = useCanScroll();
 
   const renderLogos = (label: string, items?: TechOrIntegration[]) => {
     if (!items || !items.length) return null;
     return (
       <div className="mt-3 text-sm flex flex-wrap items-center justify-center gap-3">
         <span className="font-semibold">{label}:</span>
-        {items.map((item, idx) => (
-          <div key={idx} className="relative group">
+        {items.map((item) => (
+          <div key={item.name} className="relative group">
             <Image
               src={item.src}
               alt={item.name}
@@ -112,15 +99,7 @@ export default function ProjectsSection() {
   return (
     <section className="flex justify-center w-full py-10 px-4">
       <div className="w-full max-w-5xl mx-auto">
-        {/* Header (gaya Skills) */}
-        <div className="text-center mb-10">
-          <div className="inline-block">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 tracking-wide">
-              <HyperText>Projects</HyperText>
-            </h2>
-            <div className="mt-2 w-32 h-[1px] bg-gray-300 mx-auto" />
-          </div>
-        </div>
+        <SectionHeader title="Projects" />
 
         {/* Scrollable Cards */}
         <div
@@ -133,9 +112,9 @@ export default function ProjectsSection() {
           `}
           style={{ scrollBehavior: "smooth" }}
         >
-          {projects.map((project, idx) => (
+          {projects.map((project) => (
             <div
-              key={idx}
+              key={project.title}
               className="
                 flex-shrink-0 w-[240px] sm:w-[280px] md:w-[320px] 
                 min-h-[400px] 
@@ -195,11 +174,7 @@ export default function ProjectsSection() {
         </div>
 
         {/* Scroll hint */}
-        {canScroll && (
-          <div className="text-center py-3 text-sm text-gray-500 animate-pulse">
-            ← Swipe to view more projects →
-          </div>
-        )}
+        {canScroll && <ScrollHint>Swipe to view more projects</ScrollHint>}
       </div>
     </section>
   );

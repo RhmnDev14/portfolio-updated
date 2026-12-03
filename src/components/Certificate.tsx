@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { HyperText } from "./magicui/hyper-text";
+import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
 const images = [
 "/CertificateEnigma.jpeg",
@@ -11,50 +10,26 @@ const images = [
 ];
 
 export default function Carousel() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [canScroll, setCanScroll] = useState(false);
-
-  // Cek apakah bisa discroll
-  useEffect(() => {
-  const el = containerRef.current;
-  if (!el) return;
-
-  const checkScroll = () => {
-    setCanScroll(el.scrollWidth > el.clientWidth);
-  };
-
-  checkScroll();
-  window.addEventListener("resize", checkScroll);
-  return () => window.removeEventListener("resize", checkScroll);
-
-  }, []);
+  const [containerRef, canScroll] = useCanScroll();
 
   return (
   <section className="flex justify-center w-full py-10 px-4">
     {/* Lebar container tetap max-w-6xl */}
     <div className="w-full max-w-6xl mx-auto">
-    {/* Header (gaya Skills) */}
-    <div className="text-center mb-10">
-      <div className="inline-block">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 tracking-wide">
-          <HyperText>certification</HyperText>
-        </h2>
-        <div className="mt-2 w-32 h-[1px] bg-gray-300 mx-auto" />
-      </div>
-    </div>
+    <SectionHeader title="certification" />
         {/* Scrollable area */}
         <div
           ref={containerRef}
           className={`
             flex gap-4 px-4 py-12 md:p-8
             ${canScroll ? "justify-start" : "justify-center"}
-          } items-center overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100`}
+            items-center overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100`}
           // 🚀 PERUBAHAN: Mengubah p-4 menjadi px-4 py-8. Ini meningkatkan padding atas dan bawah (tinggi) di mobile.
           style={{ scrollBehavior: "smooth" }}
         >
           {images.map((src, i) => (
             <div
-              key={i}
+              key={src}
               className="flex-shrink-0 w-full snap-center flex justify-center items-center transition-transform duration-500 ease-in-out"
               // 🆕 MENGHAPUS padding (p-6) dari sini
             >
@@ -74,11 +49,7 @@ export default function Carousel() {
         </div>
 
         {/* Scroll hint muncul hanya jika bisa scroll */}
-        {canScroll && (
-          <div className="text-center py-2 text-sm text-gray-500 animate-pulse">
-            ← Swipe to view more certificates →
-          </div>
-        )}
+        {canScroll && <ScrollHint>Swipe to view more certificates</ScrollHint>}
       </div>
   </section>
   );

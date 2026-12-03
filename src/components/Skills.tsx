@@ -74,7 +74,7 @@ export const SkillGrid: React.FC<SkillGridProps> = ({ images }) => {
           const skillName = getSkillName(src);
           return (
             <div
-              key={index}
+              key={src}
               className="
                 group flex flex-col items-center justify-center
                 w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28
