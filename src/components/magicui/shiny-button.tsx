@@ -34,7 +34,7 @@ interface ShinyButtonProps
 
 export const ShinyButton = React.forwardRef<
   HTMLButtonElement,
-  ShinyButtonProps
+  Readonly<ShinyButtonProps>
 >(({ children, className, ...props }, ref) => {
   return (
     <motion.button

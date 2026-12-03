@@ -17,7 +17,7 @@ interface PdfViewerProps {
   file: string;
 }
 
-export default function PdfViewer({ file }: PdfViewerProps) {
+export default function PdfViewer({ file }: Readonly<PdfViewerProps>) {
   const [numPages, setNumPages] = useState<number>(0);
   const [width, setWidth] = useState<number>(600);
   const containerRef = useRef<HTMLDivElement>(null);

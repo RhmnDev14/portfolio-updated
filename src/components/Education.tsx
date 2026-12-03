@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
 type EducationItem = {
@@ -15,7 +16,7 @@ type EducationListProps = {
   education: EducationItem[];
 };
 
-const EducationList: React.FC<EducationListProps> = ({ education }) => {
+const EducationList: React.FC<Readonly<EducationListProps>> = ({ education }) => {
   const [scrollRef, canScroll] = useCanScroll();
 
   return (
@@ -45,9 +46,11 @@ const EducationList: React.FC<EducationListProps> = ({ education }) => {
               "
             >
               {edu.logoUrl && (
-                <img
+                <Image
                   src={edu.logoUrl}
                   alt={`${edu.company} logo`}
+                  width={80}
+                  height={80}
                   className="w-20 h-20 object-contain mb-4 rounded-md"
                 />
               )}

@@ -60,7 +60,7 @@ export default function Lanyard({
   lanyardImage = null,
   lanyardWidth = 1,
   className = 'relative z-0 w-full h-[520px] flex justify-center items-center'
-}: LanyardProps) {
+}: Readonly<LanyardProps>) {
   const [isMobile, setIsMobile] = useState<boolean>(() => typeof window !== 'undefined' && window.innerWidth < 768);
 
   useEffect(() => {
@@ -147,7 +147,7 @@ function Band({
   imageFit = 'cover',
   lanyardImage = null,
   lanyardWidth = 1
-}: BandProps) {
+}: Readonly<BandProps>) {
   // Using "any" for refs since the exact types depend on Rapier's internals
   const band = useRef<any>(null);
   const fixed = useRef<any>(null);

@@ -21,7 +21,7 @@ export function TypingAnimation({
   as: Component = "div",
   startOnView = false,
   ...props
-}: TypingAnimationProps) {
+}: Readonly<TypingAnimationProps>) {
   const MotionComponent = motion.create(Component, {
     forwardMotionProps: true,
   });

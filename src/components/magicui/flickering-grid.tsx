@@ -20,7 +20,7 @@ interface FlickeringGridProps extends React.HTMLAttributes<HTMLDivElement> {
   maxOpacity?: number;
 }
 
-export const FlickeringGrid: React.FC<FlickeringGridProps> = ({
+export const FlickeringGrid: React.FC<Readonly<FlickeringGridProps>> = ({
   squareSize = 4,
   gridGap = 6,
   flickerChance = 0.3,

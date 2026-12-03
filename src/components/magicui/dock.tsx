@@ -34,7 +34,7 @@ const dockVariants = cva(
   "supports-backdrop-blur:bg-white/10 supports-backdrop-blur:dark:bg-black/10 mx-auto mt-8 flex h-[38px] w-max items-center justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md"
 );
 
-const Dock = React.forwardRef<HTMLDivElement, DockProps>(
+const Dock = React.forwardRef<HTMLDivElement, Readonly<DockProps>>(
   (
     {
       className,
@@ -106,7 +106,7 @@ const DockIcon = ({
   className,
   children,
   ...props
-}: DockIconProps) => {
+}: Readonly<DockIconProps>) => {
   const ref = useRef<HTMLDivElement>(null);
   const padding = Math.max(6, size * 0.2);
   const defaultMouseX = useMotionValue(Infinity);

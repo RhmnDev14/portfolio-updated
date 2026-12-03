@@ -12,7 +12,7 @@ interface RevealProps {
 
 // Subtle fade + slide-up as the element scrolls into view. Reused to give the
 // page sections a modern, progressive-reveal feel.
-export default function Reveal({ children, className, delay = 0 }: RevealProps) {
+export default function Reveal({ children, className, delay = 0 }: Readonly<RevealProps>) {
   return (
     <motion.div
       className={className}

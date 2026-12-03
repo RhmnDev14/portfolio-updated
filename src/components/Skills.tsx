@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { HyperText } from "@/components/magicui/hyper-text";
 
 interface SkillGridProps {
@@ -47,7 +48,7 @@ const getSkillName = (url: string): string => {
   return "Skill";
 };
 
-export const SkillGrid: React.FC<SkillGridProps> = ({ images }) => {
+export const SkillGrid: React.FC<Readonly<SkillGridProps>> = ({ images }) => {
   return (
     <div className="w-full max-w-4xl mx-auto py-10 px-4">
       
@@ -85,9 +86,13 @@ export const SkillGrid: React.FC<SkillGridProps> = ({ images }) => {
               aria-label={skillName}
             >
               <div className="w-10 h-10 sm:w-12 sm:h-12 mb-2">
-                <img
+                <Image
                   src={src}
                   alt={skillName}
+                  width={48}
+                  height={48}
+                  // Remote CDN SVGs aren't allowed by next.config; only local PNGs go through the optimizer.
+                  unoptimized={src.startsWith("http")}
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.display = "none";
                   }}

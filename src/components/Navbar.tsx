@@ -25,7 +25,7 @@ const navItems = [
   { href: "#certification", label: "Certificates", icon: FaCertificate },
 ];
 
-export default function Navbar({ showPdf }: { showPdf: boolean }) { // Tambahkan prop showPdf
+export default function Navbar({ showPdf }: Readonly<{ showPdf: boolean }>) { // Tambahkan prop showPdf
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
   

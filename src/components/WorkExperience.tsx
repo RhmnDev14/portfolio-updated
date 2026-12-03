@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
 type Experience = {
@@ -16,7 +17,7 @@ type ExperienceListProps = {
   experiences: Experience[];
 };
 
-const ExperienceList: React.FC<ExperienceListProps> = ({ experiences }) => {
+const ExperienceList: React.FC<Readonly<ExperienceListProps>> = ({ experiences }) => {
   const [scrollRef, canScroll] = useCanScroll();
 
   return (
@@ -46,9 +47,11 @@ const ExperienceList: React.FC<ExperienceListProps> = ({ experiences }) => {
               "
             >
               {exp.logoUrl && (
-                <img
+                <Image
                   src={exp.logoUrl}
                   alt={`${exp.company} logo`}
+                  width={80}
+                  height={80}
                   className="w-20 h-20 object-contain mb-4 rounded-md"
                 />
               )}

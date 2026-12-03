@@ -38,7 +38,7 @@ const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
   ssr: false,
 });
 
-export default function Hero({ showPdf, setShowPdf }: { showPdf: boolean; setShowPdf: (value: boolean) => void }) { // Tambahkan props
+export default function Hero({ showPdf, setShowPdf }: Readonly<{ showPdf: boolean; setShowPdf: (value: boolean) => void }>) { // Tambahkan props
   // Hapus const [showPdf, setShowPdf] = useState(false);
 
   useEffect(() => {
@@ -50,18 +50,19 @@ export default function Hero({ showPdf, setShowPdf }: { showPdf: boolean; setSho
       <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-14 w-full max-w-7xl mx-auto">
         
         {/* Kolom 1: Header ucapan selamat datang (DIHILANGKAN di mobile, ditampilkan di desktop) */}
-        <div className="hidden md:block w-full md:w-1/2 text-center md:text-left order-1 md:order-none">
+        <div className="w-full md:w-1/2 text-center md:text-left order-1 md:order-none">
           
           {/* 🆕 Baris Pertama: Ditambahkan whitespace-nowrap */}
           <TypingAnimation
-            className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-blue-600 md:drop-shadow-lg leading-snug mb-1 whitespace-nowrap"
+            as="h1"
+            className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-blue-600 md:drop-shadow-lg leading-snug mb-1 md:whitespace-nowrap"
           >
             Hello! I&apos;m Rahman Umardi 👋
           </TypingAnimation>
 
           {/* Baris Kedua: Lebar Maksimal Ditingkatkan menjadi max-w-lg (tetap) */}
           <TypingAnimation
-            className="block text-base font-semibold text-gray-600 mt-3 max-w-lg"
+            className="block text-base font-semibold text-gray-600 mt-3 max-w-lg mx-auto md:mx-0"
           >
             a showcase of dedication, innovation, and continuous growth in software development.
           </TypingAnimation>
@@ -77,7 +78,7 @@ export default function Hero({ showPdf, setShowPdf }: { showPdf: boolean; setSho
               transparent
               fov={13}
               position={[0, 0, 22]}
-              className="relative z-0 w-full h-[460px] sm:h-[520px] md:h-[600px] flex justify-center items-center cursor-grab"
+              className="relative z-0 w-full h-[340px] sm:h-[520px] md:h-[600px] flex justify-center items-center cursor-grab"
             />
           </div>
 

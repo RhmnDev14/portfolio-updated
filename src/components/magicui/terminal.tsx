@@ -38,7 +38,7 @@ export const AnimatedSpan = ({
   className,
   startOnView = false,
   ...props
-}: AnimatedSpanProps) => {
+}: Readonly<AnimatedSpanProps>) => {
   const elementRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(elementRef as React.RefObject<Element>, {
     amount: 0.3,
@@ -95,7 +95,7 @@ export const TypingAnimation = ({
   as: Component = "span",
   startOnView = true,
   ...props
-}: TypingAnimationProps) => {
+}: Readonly<TypingAnimationProps>) => {
   if (typeof children !== "string") {
     throw new Error("TypingAnimation: children must be a string. Received:");
   }
@@ -192,7 +192,7 @@ export const Terminal = ({
   className,
   sequence = true,
   startOnView = true,
-}: TerminalProps) => {
+}: Readonly<TerminalProps>) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isInView = useInView(containerRef as React.RefObject<Element>, {
     amount: 0.3,

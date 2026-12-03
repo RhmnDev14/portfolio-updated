@@ -41,7 +41,7 @@ export function HyperText({
   animateOnHover = true,
   characterSet = DEFAULT_CHARACTER_SET,
   ...props
-}: HyperTextProps) {
+}: Readonly<HyperTextProps>) {
   const MotionComponent = motion.create(Component, {
     forwardMotionProps: true,
   });

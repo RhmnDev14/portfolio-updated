@@ -7,7 +7,7 @@ interface InteractiveHoverButtonProps
 
 export const InteractiveHoverButton = React.forwardRef<
   HTMLButtonElement,
-  InteractiveHoverButtonProps
+  Readonly<InteractiveHoverButtonProps>
 >(({ children, className, ...props }, ref) => {
   return (
     <button

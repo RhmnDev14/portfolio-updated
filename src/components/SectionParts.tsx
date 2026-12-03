@@ -21,7 +21,7 @@ export function useCanScroll() {
   return [ref, canScroll] as const;
 }
 
-export function SectionHeader({ title }: { title: string }) {
+export function SectionHeader({ title }: Readonly<{ title: string }>) {
   return (
     <div className="text-center mb-10">
       <div className="inline-block">
@@ -34,7 +34,7 @@ export function SectionHeader({ title }: { title: string }) {
   );
 }
 
-export function ScrollHint({ children }: { children: string }) {
+export function ScrollHint({ children }: Readonly<{ children: string }>) {
   return (
     <div className="text-center py-3 text-sm text-gray-500 animate-pulse">
       ← {children} →
