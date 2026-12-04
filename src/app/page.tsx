@@ -5,13 +5,11 @@ import { useState } from "react"; // Tambahkan import useState
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
-import { FlickeringGrid } from "@/components/magicui/flickering-grid";
 import Certifications from "@/components/Certificate";
 import Projects from "@/components/Projects";
 import EducationList from "@/components/Education";
 import WorkExperience from "@/components/WorkExperience";
 import { SkillGrid } from "@/components/Skills";
-import Reveal from "@/components/Reveal";
 
 // 🆕 Definisikan Tipe untuk Data Pengalaman dan Pendidikan (Untuk Menghilangkan Implicit Any)
 interface EducationItem {

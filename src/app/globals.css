@@ -69,6 +69,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* 16px on phones, growing gently to 18px on large monitors */
+  font-size: clamp(100%, 0.3vw + 0.85rem, 112.5%);
 }
 
 /* === Skill Carousel True Seamless Scroll === */
@@ -99,7 +101,6 @@ html {
   animation-play-state: paused;
 }
 
-
 @keyframes scrollInfinite {
   0% {
     transform: translateX(0);
@@ -119,25 +120,6 @@ html {
   animation-play-state: paused;
 }
 
-
-
-
-body {
-  background: #E9EDF1;
-  color: #16223A;
-}
-
-:focus-visible {
-  outline: 2px solid #007D9C;
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
 body {
   background: #E9EDF1;
   color: #16223A;
@@ -155,11 +137,6 @@ body {
 }
 
 /* === Fluid layout tokens: scale smoothly between phone and wide screens === */
-html {
-  /* 16px on phones, growing gently to 18px on large monitors */
-  font-size: clamp(100%, 0.3vw + 0.85rem, 112.5%);
-}
-
 .wrap {
   width: 100%;
   max-width: 80rem;
@@ -181,4 +158,3 @@ html {
   }
 }
 
-/* Phones/tablets: the lanyard badge sits above the intro (see Hero.tsx order-first). */

@@ -11,14 +11,22 @@ export type TimelineItem = {
 };
 
 // Fallback mark when there's no logo: "PT Bank Rakyat Indonesia (Persero) Tbk" -> "BRI".
-const initials = (org: string) =>
-  org
-    .replace(/\(.*?\)/g, "")
-    .split(/\s+/)
+// Single pass without regex, so the cost stays linear in the length of the name.
+const initials = (org: string) => {
+  let depth = 0;
+  let outside = "";
+  for (const ch of org) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth = Math.max(0, depth - 1);
+    else if (depth === 0) outside += ch;
+  }
+  return outside
+    .split(" ")
     .filter((w) => w && !["PT", "Tbk", "CV"].includes(w))
     .slice(0, 3)
     .map((w) => w[0].toUpperCase())
     .join("");
+};
 
 // Vertical timeline: dates in the left rail, a line joining each entry.
 export default function Timeline({ items }: Readonly<{ items: TimelineItem[] }>) {

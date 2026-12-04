@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { FaRegFilePdf } from "react-icons/fa6";
 import { IoIosArrowBack } from "react-icons/io";
@@ -36,7 +36,7 @@ export default function Hero({ showPdf, setShowPdf }: Readonly<{ showPdf: boolea
               <span className="absolute inline-flex size-full rounded-full bg-gopher opacity-60 motion-safe:animate-ping" />
               <span className="relative inline-flex size-2.5 rounded-full bg-gopher" />
             </span>
-            Backend developer at PT Bank Rakyat Indonesia
+            <span>Backend developer at PT Bank Rakyat Indonesia</span>
           </p>
 
           <h1 className="font-display font-extrabold text-ink tracking-[-0.045em] leading-[0.86] hero-name">
@@ -99,31 +99,48 @@ export default function Hero({ showPdf, setShowPdf }: Readonly<{ showPdf: boolea
         </div>
       </div>
 
-      {showPdf && (
-        <div className="fixed inset-0 bg-ink/70 flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-label="CV">
-          <div className="relative bg-sheet rounded-2xl shadow-2xl w-[calc(100%-1.5rem)] max-w-5xl h-[calc(100dvh-1.5rem)] sm:h-[90dvh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-rule">
-              <button
-                onClick={() => setShowPdf(false)}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium hover:bg-ink/5"
-              >
-                <IoIosArrowBack size={18} /> Close
-              </button>
-              <span className="font-display font-bold">Curriculum vitae</span>
-              <a
-                href="/Rahman-Umardi-CV.pdf"
-                download="CV-Rahman-Umardi.pdf"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-sheet hover:bg-gopher-deep"
-              >
-                <FaRegFilePdf size={15} /> Download
-              </a>
-            </div>
-            <div className="flex-1 overflow-auto p-2">
-              <PdfViewer file="/Rahman-Umardi-CV.pdf" />
-            </div>
-          </div>
-        </div>
-      )}
+      {showPdf && <CvDialog onClose={() => setShowPdf(false)} />}
     </section>
+  );
+}
+
+// Native modal <dialog>: keeps focus inside, closes on Esc, and makes the page behind it inert.
+function CvDialog({ onClose }: Readonly<{ onClose: () => void }>) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      aria-label="Curriculum vitae"
+      onClose={onClose}
+      className="w-[calc(100%-1.5rem)] max-w-5xl h-[calc(100dvh-1.5rem)] sm:h-[90dvh] max-h-none p-0 bg-sheet rounded-2xl shadow-2xl overflow-hidden backdrop:bg-ink/70"
+    >
+      <div className="flex h-full flex-col">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-rule">
+          <button
+            onClick={onClose}
+            className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium hover:bg-ink/5"
+          >
+            <IoIosArrowBack size={18} /> Close
+          </button>
+          <span className="font-display font-bold">Curriculum vitae</span>
+          <a
+            href="/Rahman-Umardi-CV.pdf"
+            download="CV-Rahman-Umardi.pdf"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-sheet hover:bg-gopher-deep"
+          >
+            <FaRegFilePdf size={15} /> Download
+          </a>
+        </div>
+        <div className="flex-1 overflow-auto p-2">
+          <PdfViewer file="/Rahman-Umardi-CV.pdf" />
+        </div>
+      </div>
+    </dialog>
   );
 }
