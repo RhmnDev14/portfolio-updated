@@ -34,7 +34,7 @@ export default function Home() {
 
   const pendidikanData: EducationItem[] = [
     {
-      date: "Jun 2022 - Present",
+      date: "Jun 2022 - Nov 2026",
       company: "Indraprasta PGRI University",
       logoUrl: "/unindra-logo.png",
       jurusan: "Informatics Engineering",
