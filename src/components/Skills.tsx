@@ -38,7 +38,7 @@ const groups: { title: string; note: string; skills: Skill[] }[] = [
     skills: [
       { name: "gRPC", src: "/grpc.png" },
       { name: "RabbitMQ", src: icon("rabbitmq") },
-      { name: "Postman", src: icon("postman") },
+      { name: "REST", src: "https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/api.svg" },
       { name: "Firebase", src: icon("firebase") },
     ],
   },
