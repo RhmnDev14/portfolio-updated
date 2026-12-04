@@ -89,7 +89,19 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      fontFamily: {
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+      },
       colors: {
+        paper: "#E9EDF1",
+        sheet: "#F7F9FB",
+        ink: "#16223A",
+        slate: "#58637A",
+        rule: "#CBD3DD",
+        gopher: "#00ADD8",
+        "gopher-deep": "#007D9C",
+        signal: "#F2B134",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

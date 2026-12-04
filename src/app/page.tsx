@@ -13,28 +13,6 @@ import WorkExperience from "@/components/WorkExperience";
 import { SkillGrid } from "@/components/Skills";
 import Reveal from "@/components/Reveal";
 
-// 🆕 Daftar Gambar/Ikon Keterampilan Inti (Skills)
-// Catatan: Pastikan file-file ini ada di folder /public proyek Anda
-const skillImages: string[] = [
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",      // Golang
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",  // PostgreSQL
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",       // Redis
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",      // MySQL
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",      // Docker
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", //java
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg", // Spring Boot
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg", // MongoDb
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fiber/fiber-original.svg", // Fiber
-  "/gin.png", // Gin Gonic
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg", //git
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg", //linux
-  "/grpc.png", //grpc
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg", //postman
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg", //rabbitmq
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg", //grafana
-  // Tambahkan logo lain sesuai skills Anda
-];
-
 // 🆕 Definisikan Tipe untuk Data Pengalaman dan Pendidikan (Untuk Menghilangkan Implicit Any)
 interface EducationItem {
     date: string;
@@ -46,7 +24,7 @@ interface EducationItem {
 
 interface ExperienceItem {
     company: string;
-    logoUrl: string;
+    logoUrl?: string;
     position: string;
     startDate: string;
     endDate?: string; // endDate bisa opsional
@@ -58,7 +36,7 @@ export default function Home() {
 
   const pendidikanData: EducationItem[] = [
     {
-      date: "Sep 2022 - Sep 2026",
+      date: "Jun 2022 - Present",
       company: "Indraprasta PGRI University",
       logoUrl: "/unindra.png",
       jurusan: "Informatics Engineering",
@@ -82,10 +60,17 @@ export default function Home() {
 
   const experiences: ExperienceItem[] = [
     {
+      company: "PT Bank Rakyat Indonesia (Persero) Tbk",
+      position: "Backend Developer",
+      startDate: "Nov 2026",
+      description: "Developing banking backend services using Golang.",
+    },
+    {
       company: "PT PLN Icon Plus",
       logoUrl: "/iconplus.png",
       position: "Backend Developer",
       startDate: "Sep 2025",
+      endDate: "Nov 2026",
       description:
         "Developing Listriqu system using Golang.",
     },
@@ -99,15 +84,15 @@ export default function Home() {
         "Developing roxy ecommerce oms system using Golang.",
     },
     {
-      company: "PT Yamaha Musical Product Asia",
+      company: "PT Yamaha Musical Products Asia",
       logoUrl: "/yamaha.png",
       position: "Production Operator",
-      startDate: "Jul 2023",
-      endDate: "Jul 2024",
+      startDate: "Jun 2023",
+      endDate: "Jun 2024",
       description: "Carry out production processes and ensure product quality.",
     },
     {
-      company: "PT Yamaha Music Manufacture Asia",
+      company: "PT Yamaha Music Manufacturing Asia",
       logoUrl: "/yamaha.png",
       position: "Production Operator",
       startDate: "Aug 2020",
@@ -118,84 +103,34 @@ export default function Home() {
   ];
 
   return (
-    <main className="relative flex flex-col min-h-screen bg-white overflow-x-hidden scroll-smooth">
-      <FlickeringGrid
-        className="fixed inset-0 z-0 size-full"
-        squareSize={4}
-        gridGap={6}
-        color="#000000"
-        maxOpacity={0.2}
-        flickerChance={0.5}
-      />
-      
-      <div className="relative z-10 w-full h-full">
-        <Navbar showPdf={showPdf} /> {/* Pass showPdf ke Navbar */}
+    <main className="relative flex flex-col min-h-screen bg-paper overflow-x-hidden">
+      <Navbar showPdf={showPdf} />
 
-        {/* 1. Hero Section (Home) */}
-        <section
-          id="home"
-          className="h-screen flex items-center justify-center scroll-mt-22 px-0 md:px-8 w-full"
-        >
-          <Hero showPdf={showPdf} setShowPdf={setShowPdf} /> {/* Pass showPdf dan setShowPdf ke Hero */}
-        </section>
+      <section id="home" className="scroll-mt-16">
+        <Hero showPdf={showPdf} setShowPdf={setShowPdf} />
+      </section>
 
-        {/* 2. SKILLS SECTION (Icon Cloud) */}
-        <section
-          id="skills"
-          // 🚨 PERBAIKAN CENTERING: w-full dan mx-auto di sini (atau di dalam Skills)
-          className="flex-1 py-12 md:h-screen scroll-mt-24 w-full"
-        >
-          <Reveal>
-            <SkillGrid images={skillImages} />
-          </Reveal>
-        </section>
+      <section id="skills" className="scroll-mt-16 section-pad">
+        <SkillGrid />
+      </section>
 
-        {/* 3. Projects Section */}
-        <section
-          id="projects"
-          // 🚨 PERBAIKAN CENTERING: Tambahkan w-full
-          className="flex-1 py-12 md:h-screen scroll-mt-22 w-full"
-        >
-          <Reveal>
-            <Projects />
-          </Reveal>
-        </section>
+      <section id="projects" className="scroll-mt-16 section-pad">
+        <Projects />
+      </section>
 
-        {/* 4. Work Experience */}
-        <section
-          id="workexperience"
-          // 🚨 PERBAIKAN CENTERING: Tambahkan w-full
-          className="flex-1 py-12 md:h-screen scroll-mt-22 w-full"
-        >
-          <Reveal>
-            <WorkExperience experiences={experiences} />
-          </Reveal>
-        </section>
+      <section id="workexperience" className="scroll-mt-16 section-pad">
+        <WorkExperience experiences={experiences} />
+      </section>
 
-        {/* 5. Education */}
-        <section
-          id="education"
-          // 🚨 PERBAIKAN CENTERING: Tambahkan w-full
-          className="flex-1 py-12 md:h-screen scroll-mt-22 w-full"
-        >
-          <Reveal>
-            <EducationList education={pendidikanData} />
-          </Reveal>
-        </section>
+      <section id="education" className="scroll-mt-16 section-pad">
+        <EducationList education={pendidikanData} />
+      </section>
 
-        {/* 6. Certification */}
-        <section
-          id="certification"
-          // 🚨 PERBAIKAN CENTERING: Tambahkan w-full
-          className="flex-1 py-12 md:h-screen scroll-mt-22 w-full"
-        >
-          <Reveal>
-            <Certifications />
-          </Reveal>
-        </section>
+      <section id="certification" className="scroll-mt-16 section-pad">
+        <Certifications />
+      </section>
 
-        <Footer />
-      </div>
+      <Footer />
     </main>
   );
 }

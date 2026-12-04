@@ -1,104 +1,69 @@
 "use client";
 
-import { useState } from 'react'; 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from 'next/navigation'; 
-import { 
-    FaHome, 
-    FaLaptopCode, 
-    FaGraduationCap, 
-    FaCertificate, 
-    FaToolbox, 
-    FaBars, 
-    FaTimes,
-    FaLightbulb // 🆕 ikon untuk Skills
-} from "react-icons/fa";
-import { cn } from "@/lib/utils"; 
+import { usePathname } from "next/navigation";
+import { FaBars, FaTimes } from "react-icons/fa";
+import { cn } from "@/lib/utils";
 
-// 🆕 Tambahkan Skills di daftar navigasi
 const navItems = [
-  { href: "#home", label: "Home", icon: FaHome },
-  { href: "#skills", label: "Skills", icon: FaLightbulb },
-  { href: "#projects", label: "Projects", icon: FaLaptopCode },
-  { href: "#workexperience", label: "Work Experience", icon: FaToolbox },
-  { href: "#education", label: "Education", icon: FaGraduationCap },
-  { href: "#certification", label: "Certificates", icon: FaCertificate },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#workexperience", label: "Experience" },
+  { href: "#education", label: "Education" },
+  { href: "#certification", label: "Certificates" },
 ];
 
-export default function Navbar({ showPdf }: Readonly<{ showPdf: boolean }>) { // Tambahkan prop showPdf
+export default function Navbar({ showPdf }: Readonly<{ showPdf: boolean }>) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
-  
   const pathname = usePathname();
 
-  if (showPdf || pathname.includes('/cv/preview')) { // Tambahkan kondisi showPdf
-    return null; 
-  }
+  if (showPdf || pathname.includes("/cv/preview")) return null;
 
   return (
-    <>
-      <nav 
-        className={cn(
-            "fixed top-4 left-0 right-0 z-[100] mx-auto w-[95%] md:w-[90%] lg:w-[80%]"
-        )}
-      >
-        <div className="flex items-center justify-between h-12 px-4 bg-white/70 backdrop-blur-sm shadow-lg rounded-xl border border-gray-100/50">
-            
-            <Link 
-                href="/" 
-                onClick={closeMenu} 
-                className="text-xl font-bold text-gray-800 hover:text-blue-600 transition duration-300 min-w-max"
+    <nav className="fixed top-0 inset-x-0 z-[100] bg-paper/85 backdrop-blur-md border-b border-rule">
+      <div className="wrap flex h-16 items-center justify-between">
+        <Link href="#home" onClick={closeMenu} className="font-display text-lg font-extrabold tracking-tight">
+          rahman<span className="text-gopher-deep">.go</span>
+        </Link>
+
+        <div className="hidden md:flex items-center gap-0.5 lg:gap-1">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-2.5 lg:px-3 py-2 text-sm font-medium text-ink/75 transition-colors hover:bg-ink/5 hover:text-ink"
             >
-                RahmanDev
+              {item.label}
             </Link>
-
-            {/* Navigasi Utama (Desktop/Tablet) */}
-            <div className="hidden md:flex flex-1 justify-center gap-4"> 
-                {navItems.map((item) => (
-                    <Link 
-                        key={item.href}
-                        href={item.href}
-                        className="flex items-center gap-1.5 text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 text-sm px-2 py-1 rounded-lg hover:bg-gray-100 
-                                   hover:scale-105 hover:-translate-y-0.5 transform" 
-                    >
-                        <item.icon size={16} className="text-gray-500 group-hover:text-blue-600 transition-colors" /> 
-                        {item.label}
-                    </Link>
-                ))}
-            </div>
-            
-            <button 
-                className="md:hidden text-gray-800 hover:text-blue-600 p-1 transition-colors"
-                onClick={() => setIsMenuOpen(!isMenuOpen)} 
-                aria-label="Toggle navigation menu"
-            >
-                {isMenuOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-            </button>
-
+          ))}
         </div>
-      </nav>
 
-      {/* Dropdown Menu Mobile */}
-      <div 
-          className={cn(
-              "fixed top-[4.5rem] left-0 right-0 z-50 transition-all duration-300 overflow-hidden",
-              isMenuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0 pointer-events-none" 
-          )}
-      >
-          <div className="mx-auto w-[95%] bg-white shadow-xl rounded-xl border border-gray-100 py-3 space-y-2">
-              {navItems.map((item) => (
-                  <Link 
-                      key={item.href}
-                      href={item.href}
-                      onClick={closeMenu} 
-                      className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition-colors font-medium border-l-4 border-transparent hover:border-blue-600"
-                  >
-                      <item.icon size={18} />
-                      {item.label}
-                  </Link>
-              ))}
-          </div>
+        <button
+          className="md:hidden p-2"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
+        >
+          {isMenuOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
+        </button>
       </div>
-    </>
+
+      <div className={cn("md:hidden overflow-hidden transition-[max-height] duration-300", isMenuOpen ? "max-h-96" : "max-h-0")}>
+        <div className="flex flex-col px-4 pb-4">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={closeMenu}
+              className="border-t border-rule py-3 font-display text-xl font-bold"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+    </nav>
   );
 }

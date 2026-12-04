@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
+import { SectionHeader } from "./SectionParts";
+import Timeline from "./Timeline";
 
 type EducationItem = {
   company: string;
@@ -12,71 +12,20 @@ type EducationItem = {
   description?: string;
 };
 
-type EducationListProps = {
-  education: EducationItem[];
-};
-
-const EducationList: React.FC<Readonly<EducationListProps>> = ({ education }) => {
-  const [scrollRef, canScroll] = useCanScroll();
-
-  return (
-    <section className="flex justify-center w-full py-10 px-4">
-      <div className="w-full max-w-5xl mx-auto">
-        <SectionHeader title="Education" />
-
-        {/* Scrollable or centered cards */}
-        <div
-          ref={scrollRef}
-          className={`
-            flex gap-6 py-8 px-6
-            ${canScroll ? "overflow-x-auto justify-start" : "justify-center"}
-            snap-x snap-mandatory scroll-smooth
-            scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100
-          `}
-          style={{ scrollBehavior: "smooth" }}
-        >
-          {education.map((edu) => (
-            <div
-              key={edu.company}
-              className="
-                flex-shrink-0 w-[260px] sm:w-[280px] md:w-[320px] h-[360px]
-                snap-center flex flex-col justify-center items-center text-center
-                bg-white border border-gray-100 rounded-2xl
-                shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300
-              "
-            >
-              {edu.logoUrl && (
-                <Image
-                  src={edu.logoUrl}
-                  alt={`${edu.company} logo`}
-                  width={80}
-                  height={80}
-                  className="w-20 h-20 object-contain mb-4 rounded-md"
-                />
-              )}
-              <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-1">
-                {edu.company}
-              </h3>
-              <p className="text-gray-500 text-sm mb-2">{edu.date}</p>
-              {edu.jurusan && (
-                <p className="text-gray-700 font-medium text-base mb-3">
-                  {edu.jurusan}
-                </p>
-              )}
-              {edu.description && (
-                <p className="text-gray-600 text-sm leading-relaxed line-clamp-4 px-2">
-                  {edu.description}
-                </p>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Scroll hint */}
-        {canScroll && <ScrollHint>Swipe to view more education</ScrollHint>}
-      </div>
-    </section>
-  );
-};
+const EducationList: React.FC<Readonly<{ education: EducationItem[] }>> = ({ education }) => (
+  <div className="wrap">
+    <SectionHeader title="Education" note="Formal study, plus the bootcamp that turned Go into my daily language." />
+    <Timeline
+      items={education.map((e) => ({
+        key: e.company,
+        period: e.date,
+        title: e.jurusan ?? e.company,
+        org: e.company,
+        logoUrl: e.logoUrl,
+        description: e.description,
+      }))}
+    />
+  </div>
+);
 
 export default EducationList;

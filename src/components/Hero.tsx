@@ -1,168 +1,129 @@
-// Di file Hero.tsx
 "use client";
 
-import { useEffect } from "react"; // Hapus useState
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
-import { InteractiveHoverButton } from "@/components/magicui/interactive-hover-button";
-import { ShinyButton } from "@/components/magicui/shiny-button";
-import { HyperText } from "@/components/magicui/hyper-text";
 import { FaRegFilePdf } from "react-icons/fa6";
 import { IoIosArrowBack } from "react-icons/io";
-
-// Impor untuk Dock Social Media
-import { Dock, DockIcon } from "@/components/magicui/dock";
 import { FaWhatsapp, FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
-import { cn } from "@/lib/utils"; 
-import React from "react"; 
-
-// Mengimpor TypingAnimation dari magicui
-import { TypingAnimation } from "@/components/magicui/terminal";
 
 // NOTE: Lanyard is imported directly (not via next/dynamic with ssr:false).
 // Using dynamic ssr:false remounts the R3F <Canvas> and orphans its WebGL
-// context ("THREE.WebGLRenderer: Context Lost"), leaving the canvas blank. The
-// component is already a "use client" module and R3F doesn't run WebGL during
-// SSR, so a direct import is both safe and correct.
+// context ("THREE.WebGLRenderer: Context Lost"), leaving the canvas blank.
 import Lanyard from "@/components/Lanyard";
 
-
-// Data untuk ikon sosial/kontak
 const socialItems = [
-    { href: "https://www.linkedin.com/in/rahman-umardi-9a750b25b/", label: "LinkedIn", icon: FaLinkedin }, 
-    { href: "https://github.com/RhmnDev14", label: "GitHub", icon: FaGithub },       
-    { href: "https://wa.me/6281284502736", label: "WhatsApp", icon: FaWhatsapp },     
-    { href: "mailto:rahmanumardi@gmail.com", label: "Email", icon: FaEnvelope },     
+  { href: "https://www.linkedin.com/in/rahman-umardi-9a750b25b/", label: "LinkedIn", icon: FaLinkedin },
+  { href: "https://github.com/RhmnDev14", label: "GitHub", icon: FaGithub },
+  { href: "https://wa.me/6281284502736", label: "WhatsApp", icon: FaWhatsapp },
+  { href: "mailto:rahmanumardi@gmail.com", label: "Email", icon: FaEnvelope },
 ];
 
-const PdfViewer = dynamic(() => import("@/components/PdfViewer"), {
-  ssr: false,
-});
+const stack = ["Go", "PostgreSQL", "Redis", "RabbitMQ", "gRPC", "Docker"];
 
-export default function Hero({ showPdf, setShowPdf }: Readonly<{ showPdf: boolean; setShowPdf: (value: boolean) => void }>) { // Tambahkan props
-  // Hapus const [showPdf, setShowPdf] = useState(false);
+const PdfViewer = dynamic(() => import("@/components/PdfViewer"), { ssr: false });
 
+export default function Hero({ showPdf, setShowPdf }: Readonly<{ showPdf: boolean; setShowPdf: (value: boolean) => void }>) {
   useEffect(() => {
     document.body.style.overflow = showPdf ? "hidden" : "auto";
   }, [showPdf]);
 
   return (
-    <section className="relative w-full px-4 md:px-8 pt-24 pb-8 md:pt-28 flex flex-col items-center justify-center">
-      <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-14 w-full max-w-7xl mx-auto">
-        
-        {/* Kolom 1: Header ucapan selamat datang (DIHILANGKAN di mobile, ditampilkan di desktop) */}
-        <div className="w-full md:w-1/2 text-center md:text-left order-1 md:order-none">
-          
-          {/* 🆕 Baris Pertama: Ditambahkan whitespace-nowrap */}
-          <TypingAnimation
-            as="h1"
-            className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-blue-600 md:drop-shadow-lg leading-snug mb-1 md:whitespace-nowrap"
-          >
-            Hello! I&apos;m Rahman Umardi 👋
-          </TypingAnimation>
+    <section className="relative wrap pt-16 pb-12 lg:pt-[clamp(6rem,12vw,8rem)]">
+      <div className="grid lg:grid-cols-[1.15fr_1fr] gap-4 items-center">
+        <div>
+          <p className="inline-flex items-start gap-2 text-sm font-medium text-slate mb-6">
+            <span className="relative mt-1.5 flex size-2.5 shrink-0">
+              <span className="absolute inline-flex size-full rounded-full bg-gopher opacity-60 motion-safe:animate-ping" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-gopher" />
+            </span>
+            Backend developer at PT Bank Rakyat Indonesia
+          </p>
 
-          {/* Baris Kedua: Lebar Maksimal Ditingkatkan menjadi max-w-lg (tetap) */}
-          <TypingAnimation
-            className="block text-base font-semibold text-gray-600 mt-3 max-w-lg mx-auto md:mx-0"
-          >
-            a showcase of dedication, innovation, and continuous growth in software development.
-          </TypingAnimation>
-        </div>
+          <h1 className="font-display font-extrabold text-ink tracking-[-0.045em] leading-[0.86] hero-name">
+            Rahman
+            <br />
+            Umardi
+          </h1>
 
-        {/* Kolom 2: Konten Kanan (Foto di atas Dock Social Media) */}
-        <div className="flex flex-col gap-8 md:gap-8 w-full md:w-1/2 order-2 md:order-none items-center"> 
+          <p className="mt-[clamp(1.5rem,3vw,2rem)] max-w-[34rem] text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-relaxed text-ink/80">
+            I build the services behind order management and field-service apps: APIs, queues,
+            payment and logistics integrations that keep running when traffic doesn&apos;t behave.
+          </p>
 
-          {/* FOTO — interactive 3D lanyard badge (drag the card!) */}
-          <div className="flex justify-center w-full">
-            <Lanyard
-              frontImage="/profile.jpeg"
-              transparent
-              fov={13}
-              position={[0, 0, 22]}
-              className="relative z-0 w-full h-[340px] sm:h-[520px] md:h-[600px] flex justify-center items-center cursor-grab"
-            />
-          </div>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Main stack">
+            {stack.map((s) => (
+              <li key={s} className="rounded-full border border-ink/20 px-3 py-1 text-sm text-ink/80">
+                {s}
+              </li>
+            ))}
+          </ul>
 
-          {/* DOCK SOCIAL MEDIA */}
-          <div className="flex flex-col gap-2 w-full md:max-w-md text-left items-center">
-            
-            <HyperText 
-                className="text-xl font-bold tracking-tight text-gray-800 dark:text-white"
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <button
+              onClick={() => setShowPdf(true)}
+              className="rounded-full bg-ink px-6 py-3 font-semibold text-sheet transition-colors hover:bg-gopher-deep"
             >
-                Connect with Me
-            </HyperText>
-            
-            <div className="w-1/3 h-0.5 bg-blue-500 rounded-full mb-1" />
-
-            {/* Dock komponen utama */}
-            <Dock className="p-2 bg-white/70 backdrop-blur-sm border border-gray-100/50 shadow-xl">
-                {socialItems.map((item) => (
-                    <a
-                        key={item.href}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="relative group flex flex-col items-center justify-center p-1 transition-all duration-300 hover:scale-110 hover:-translate-y-0.5" 
-                    >
-                        <DockIcon className="bg-transparent text-gray-700 hover:text-blue-600 transition-colors">
-                            <item.icon size={20} /> 
-                        </DockIcon>
-                        <span className="absolute bottom-full left-1/2 transform -translate-x-1/2 
-                                         mb-2 px-2 py-1 bg-gray-700 text-white text-[10px] font-medium 
-                                         rounded-md shadow-lg whitespace-nowrap opacity-0 
-                                         group-hover:opacity-100 transition-opacity duration-300 z-20">
-                            {item.label}
-                        </span>
-                    </a>
-                ))}
-            </Dock>
-
-            {/* Tombol CV */}
-            <div className="flex flex-col items-center gap-3 w-full"> 
-              <InteractiveHoverButton onClick={() => setShowPdf(true)}>
-                CV
-              </InteractiveHoverButton>
+              Read my CV
+            </button>
+            <div className="flex items-center gap-1">
+              {socialItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className="grid size-11 place-items-center rounded-full text-ink/70 transition-colors hover:bg-ink/5 hover:text-gopher-deep"
+                >
+                  <item.icon size={20} />
+                </a>
+              ))}
             </div>
           </div>
+        </div>
+
+        {/* Interactive 3D lanyard badge (drag the card!) */}
+        {/* Badge size follows canvas height (fixed camera), so phones get a shorter,
+            narrower canvas: smaller card, strap entering from the top, and side
+            gutters left free for scrolling the page. */}
+        <div className="relative order-first mx-auto w-full max-w-[24rem] sm:max-w-[30rem] lg:order-none lg:max-w-none">
+          <Lanyard
+            frontImage="/profile.jpeg"
+            transparent
+            fov={13}
+            position={[0, 0, 22]}
+            className="relative z-0 w-full h-[clamp(340px,52svh,440px)] sm:h-[clamp(420px,58svh,540px)] lg:h-[clamp(480px,75svh,640px)] cursor-grab"
+          />
+          <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center text-xs text-slate lg:inset-x-auto lg:bottom-2 lg:right-2">Drag the badge</p>
         </div>
       </div>
 
-      {/* Modal CV */}
-    {showPdf && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
-            <div className="relative bg-white rounded-xl shadow-xl w-[90%] h-[80%] md:w-[70%] md:h-[75%] flex flex-col overflow-hidden">
-                <div className="flex items-center justify-between p-3 border-b">
-                    
-                    {/* TOMBOL 1: BACK (Warna Biru) */}
-                    <ShinyButton 
-                        onClick={() => setShowPdf(false)}
-                        // 🆕 Tambahkan warna dan style untuk tombol Back
-                        className="bg-gray-200 text-gray-800 hover:bg-gray-400 hover:text-white transition duration-200 p-2 rounded-lg"
-                    >
-                        <IoIosArrowBack size={20} />
-                    </ShinyButton>
-                    
-                    <HyperText>CV</HyperText>
-                    
-                    <a
-                        href="/Rahman-Umardi-CV.pdf"
-                        download="CV-Rahman-Umardi.pdf"
-                        className="ml-2"
-                    >
-                        {/* TOMBOL 2: PDF (Warna Merah/Aksen PDF) */}
-                        <ShinyButton
-                            // 🆕 Tambahkan warna dan style untuk tombol PDF
-                           className="bg-gray-200 text-gray-800 hover:bg-gray-400 hover:text-white transition duration-200 p-2 rounded-lg"
-                        >
-                            <FaRegFilePdf size={20} />
-                        </ShinyButton>
-                    </a>
-                </div>
-                <div className="flex-1 overflow-auto p-2">
-                    <PdfViewer file="/Rahman-Umardi-CV.pdf" />
-                </div>
+      {showPdf && (
+        <div className="fixed inset-0 bg-ink/70 flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-label="CV">
+          <div className="relative bg-sheet rounded-2xl shadow-2xl w-[calc(100%-1.5rem)] max-w-5xl h-[calc(100dvh-1.5rem)] sm:h-[90dvh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-rule">
+              <button
+                onClick={() => setShowPdf(false)}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium hover:bg-ink/5"
+              >
+                <IoIosArrowBack size={18} /> Close
+              </button>
+              <span className="font-display font-bold">Curriculum vitae</span>
+              <a
+                href="/Rahman-Umardi-CV.pdf"
+                download="CV-Rahman-Umardi.pdf"
+                className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-medium text-sheet hover:bg-gopher-deep"
+              >
+                <FaRegFilePdf size={15} /> Download
+              </a>
             </div>
+            <div className="flex-1 overflow-auto p-2">
+              <PdfViewer file="/Rahman-Umardi-CV.pdf" />
+            </div>
+          </div>
         </div>
-    )}
+      )}
     </section>
   );
 }

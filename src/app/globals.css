@@ -121,3 +121,64 @@ html {
 
 
 
+
+body {
+  background: #E9EDF1;
+  color: #16223A;
+}
+
+:focus-visible {
+  outline: 2px solid #007D9C;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  background: #E9EDF1;
+  color: #16223A;
+}
+
+:focus-visible {
+  outline: 2px solid #007D9C;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* === Fluid layout tokens: scale smoothly between phone and wide screens === */
+html {
+  /* 16px on phones, growing gently to 18px on large monitors */
+  font-size: clamp(100%, 0.3vw + 0.85rem, 112.5%);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+.section-pad {
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+}
+
+/* Hero name: follows viewport width, but is capped by height so short/landscape screens still show the intro */
+.hero-name {
+  font-size: clamp(3rem, min(13vw, 20vh), 8.5rem);
+}
+@media (min-width: 1024px) {
+  .hero-name {
+    font-size: clamp(4.5rem, min(8.5vw, 15vh), 8.5rem);
+  }
+}
+
+/* Phones/tablets: the lanyard badge sits above the intro (see Hero.tsx order-first). */

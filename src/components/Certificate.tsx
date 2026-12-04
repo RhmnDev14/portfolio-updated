@@ -3,54 +3,40 @@
 import Image from "next/image";
 import { useCanScroll, SectionHeader, ScrollHint } from "./SectionParts";
 
-const images = [
-"/CertificateEnigma.jpeg",
-"/Rahman-Umardi-Belajar-Linux-dari-Nol-Sertifikat-Belajar-Linux-dari-Nol-LMS-ID-Networkers_page-0001.jpg",
-"/Rahman-Umardi-Jaringan-Dasar-Sertifikat-Jaringan-Komputer-Dasar-LMS-ID-Networkers_page-0001.jpg",
+const certificates = [
+  { src: "/CertificateEnigma.jpeg", title: "Backend with Golang", issuer: "Enigma Camp" },
+  {
+    src: "/Rahman-Umardi-Belajar-Linux-dari-Nol-Sertifikat-Belajar-Linux-dari-Nol-LMS-ID-Networkers_page-0001.jpg",
+    title: "Belajar Linux dari Nol",
+    issuer: "ID-Networkers",
+  },
+  {
+    src: "/Rahman-Umardi-Jaringan-Dasar-Sertifikat-Jaringan-Komputer-Dasar-LMS-ID-Networkers_page-0001.jpg",
+    title: "Jaringan Komputer Dasar",
+    issuer: "ID-Networkers",
+  },
 ];
 
-export default function Carousel() {
+export default function Certifications() {
   const [containerRef, canScroll] = useCanScroll();
 
   return (
-  <section className="flex justify-center w-full py-10 px-4">
-    {/* Lebar container tetap max-w-6xl */}
-    <div className="w-full max-w-6xl mx-auto">
-    <SectionHeader title="certification" />
-        {/* Scrollable area */}
-        <div
-          ref={containerRef}
-          className={`
-            flex gap-4 px-4 py-12 md:p-8
-            ${canScroll ? "justify-start" : "justify-center"}
-            items-center overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100`}
-          // 🚀 PERUBAHAN: Mengubah p-4 menjadi px-4 py-8. Ini meningkatkan padding atas dan bawah (tinggi) di mobile.
-          style={{ scrollBehavior: "smooth" }}
-        >
-          {images.map((src, i) => (
-            <div
-              key={src}
-              className="flex-shrink-0 w-full snap-center flex justify-center items-center transition-transform duration-500 ease-in-out"
-              // 🆕 MENGHAPUS padding (p-6) dari sini
-            >
-              <div className="relative w-full flex justify-center items-center">
-                <Image
-                  src={src}
-                  alt={`certificate ${i + 1}`}
-                  width={1920}
-                  height={1080}
-                  // 🆕 Meningkatkan max-h menjadi 50vh untuk mengimbangi penghapusan padding
-                  className="w-full h-auto max-h-[100vh] lg:max-h-[50vh] object-contain border border-gray-300 rounded-xl shadow-md"
-                  priority={i === 0}
-                />
-              </div>
+    <div className="wrap">
+      <SectionHeader title="Certificates" />
+      <div ref={containerRef} className="-mx-[clamp(1rem,4vw,3rem)] flex gap-5 overflow-x-auto snap-x snap-mandatory px-[clamp(1rem,4vw,3rem)] pb-2 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+        {certificates.map((c, i) => (
+          <figure key={c.src} className="w-[min(85%,26rem)] shrink-0 snap-center lg:w-auto">
+            <div className="overflow-hidden rounded-2xl bg-sheet p-2 ring-1 ring-rule">
+              <Image src={c.src} alt={`${c.title} certificate`} width={1200} height={850} priority={i === 0} className="h-auto w-full rounded-xl" />
             </div>
-          ))}
-        </div>
-
-        {/* Scroll hint muncul hanya jika bisa scroll */}
-        {canScroll && <ScrollHint>Swipe to view more certificates</ScrollHint>}
+            <figcaption className="mt-3">
+              <span className="block font-display text-lg font-bold">{c.title}</span>
+              <span className="text-sm text-slate">{c.issuer}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
-  </section>
+      {canScroll && <ScrollHint>Swipe for more certificates.</ScrollHint>}
+    </div>
   );
 }

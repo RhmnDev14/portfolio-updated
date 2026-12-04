@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HyperText } from "@/components/magicui/hyper-text";
 
 // True when the element's content is wider than the element (so it can scroll sideways).
 export function useCanScroll() {
@@ -21,23 +20,18 @@ export function useCanScroll() {
   return [ref, canScroll] as const;
 }
 
-export function SectionHeader({ title }: Readonly<{ title: string }>) {
+// Left-aligned section heading: big display title, one plain sentence beside it.
+export function SectionHeader({ title, note }: Readonly<{ title: string; note?: string }>) {
   return (
-    <div className="text-center mb-10">
-      <div className="inline-block">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-800 tracking-wide">
-          <HyperText>{title}</HyperText>
-        </h2>
-        <div className="mt-2 w-32 h-[1px] bg-gray-300 mx-auto" />
-      </div>
-    </div>
+    <header className="mb-10 md:mb-14 lg:mb-16 grid gap-3 lg:grid-cols-[1fr_minmax(0,22rem)] lg:items-end border-b-2 border-ink pb-5">
+      <h2 className="font-display text-[clamp(2.25rem,6.5vw,4.25rem)] font-extrabold tracking-[-0.03em] leading-[0.95] text-ink">
+        {title}
+      </h2>
+      {note && <p className="max-w-[36rem] text-slate text-base leading-relaxed lg:text-right">{note}</p>}
+    </header>
   );
 }
 
 export function ScrollHint({ children }: Readonly<{ children: string }>) {
-  return (
-    <div className="text-center py-3 text-sm text-gray-500 animate-pulse">
-      ← {children} →
-    </div>
-  );
+  return <p className="pt-3 text-sm text-slate">{children}</p>;
 }
