@@ -36,21 +36,21 @@ export default function Home() {
     {
       date: "Jun 2022 - Present",
       company: "Indraprasta PGRI University",
-      logoUrl: "/unindra.png",
+      logoUrl: "/unindra-logo.png",
       jurusan: "Informatics Engineering",
       description: "IPK 3.2/4.0",
     },
     {
       date: "Aug 2025 - Oct 2025",
       company: "Enigma Camp",
-      logoUrl: "/enigma.png",
+      logoUrl: "/enigma-logo.png",
       jurusan: "Bootcamp",
       description: "Backend with Golang",
     },
     {
       date: "Jun 2017 - Jun 2020",
       company: "SMK Arridho Depok",
-      logoUrl: "/arridho.png",
+      logoUrl: "/arridho-logo.png",
       jurusan: "Accounting",
       description: "Recording financial transactions, preparing financial reports, cash management, taxation, and simple audits.",
     },
@@ -59,13 +59,14 @@ export default function Home() {
   const experiences: ExperienceItem[] = [
     {
       company: "PT Bank Rakyat Indonesia (Persero) Tbk",
+      logoUrl: "/bri-logo.png",
       position: "Backend Developer",
       startDate: "Nov 2026",
       description: "Developing banking backend services using Golang.",
     },
     {
       company: "PT PLN Icon Plus",
-      logoUrl: "/iconplus.png",
+      logoUrl: "/iconplus-logo.png",
       position: "Backend Developer",
       startDate: "Sep 2025",
       endDate: "Nov 2026",
@@ -74,7 +75,7 @@ export default function Home() {
     },
     {
       company: "PT Kreanova Pharmaret",
-      logoUrl: "/roxy.png",
+      logoUrl: "/roxy-logo.png",
       position: "Backend Developer",
       startDate: "Dec 2024",
       endDate: "Sep 2025",
@@ -83,7 +84,7 @@ export default function Home() {
     },
     {
       company: "PT Yamaha Musical Products Asia",
-      logoUrl: "/yamaha.png",
+      logoUrl: "/yamaha-logo.png",
       position: "Production Operator",
       startDate: "Jun 2023",
       endDate: "Jun 2024",
@@ -91,7 +92,7 @@ export default function Home() {
     },
     {
       company: "PT Yamaha Music Manufacturing Asia",
-      logoUrl: "/yamaha.png",
+      logoUrl: "/yamaha-logo.png",
       position: "Production Operator",
       startDate: "Aug 2020",
       endDate: "Feb 2023",
