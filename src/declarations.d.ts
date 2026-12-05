@@ -1,5 +1,3 @@
-// Ambient declarations for non-code side-effect imports (e.g. global stylesheets).
-declare module "*.css";
 
 // JSX intrinsic elements registered via extend() from the `meshline` package,
 // used by the Lanyard component (<meshLineGeometry /> / <meshLineMaterial />).
